@@ -1,0 +1,863 @@
+/* ============================================
+   ADVANCED NAVBAR STYLES WITH ANIMATIONS
+   ============================================ */
+
+/* Animated Background Gradient */
+.navbar-gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(135deg,
+      rgba(59, 130, 246, 0.1) 0%,
+      rgba(139, 92, 246, 0.1) 50%,
+      rgba(6, 182, 212, 0.1) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.navbar-enhanced.scrolled~.navbar-gradient-bg {
+  opacity: 1;
+}
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Enhanced Navbar Container */
+.navbar-enhanced {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-enhanced::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.navbar-enhanced.scrolled::before {
+  opacity: 1;
+}
+
+.navbar-enhanced.scrolled {
+  padding: 0.5rem 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-container-enhanced {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   LOGO SECTION WITH ADVANCED ANIMATIONS
+   ============================================ */
+
+.navbar-logo-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.logo-glow-effect {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at center,
+      rgba(59, 130, 246, 0.3) 0%,
+      rgba(139, 92, 246, 0.2) 50%,
+      transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+.navbar-logo-wrapper:hover .logo-glow-effect {
+  opacity: 1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Logo Particles */
+.logo-particles {
+  position: absolute;
+  inset: -30px;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+  top: 0;
+  left: 20%;
+}
+
+.particle:nth-child(2) {
+  top: 10%;
+  right: 20%;
+}
+
+.particle:nth-child(3) {
+  bottom: 10%;
+  left: 10%;
+}
+
+.particle:nth-child(4) {
+  bottom: 0;
+  right: 10%;
+}
+
+.particle:nth-child(5) {
+  top: 50%;
+  left: 0;
+}
+
+.particle:nth-child(6) {
+  top: 50%;
+  right: 0;
+}
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1);
+    opacity: 1;
+  }
+}
+
+.navbar-logo-wrapper:hover .particle {
+  opacity: 1;
+}
+
+/* Logo Styling */
+.navbar-logo-enhanced {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  position: relative;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo-enhanced:hover {
+  transform: translateY(-2px);
+}
+
+.logo-icon-wrapper {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.navbar-logo-enhanced:hover .logo-icon-bg {
+  transform: rotate(5deg) scale(1.05);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+}
+
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  color: white;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logo-pulse {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(59, 130, 246, 0.5);
+  border-radius: 14px;
+  opacity: 0;
+  animation: logoPulse 2s ease-out infinite;
+}
+
+@keyframes logoPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.logo-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.logo-text-main {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  transition: all 0.3s ease;
+}
+
+.logo-text-accent {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  transition: all 0.3s ease;
+}
+
+.navbar-logo-enhanced:hover .logo-text-main,
+.navbar-logo-enhanced:hover .logo-text-accent {
+  transform: translateY(-1px);
+}
+
+.logo-underline {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo-enhanced:hover .logo-underline {
+  transform: scaleX(1);
+}
+
+/* ============================================
+   NAVIGATION ITEMS WITH FLOATING PILLS
+   ============================================ */
+
+.nav-items-container {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .nav-items-container {
+    display: block;
+  }
+}
+
+.nav-items-background {
+  position: absolute;
+  inset: -8px;
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 100px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nav-items-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  position: relative;
+}
+
+.nav-item-enhanced {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  z-index: 1;
+  animation: navItemFadeIn 0.5s ease-out backwards;
+}
+
+@keyframes navItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+.nav-item-text {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.nav-item-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 50px;
+}
+
+.nav-item-enhanced:hover .nav-item-glow {
+  opacity: 1;
+}
+
+.nav-item-enhanced:hover {
+  color: #f8fafc;
+  transform: translateY(-2px);
+}
+
+.nav-item-indicator {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 20px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.nav-item-enhanced.active .nav-item-indicator {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.nav-item-enhanced.active {
+  color: #f8fafc;
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* ============================================
+   CTA BUTTON WITH ADVANCED EFFECTS
+   ============================================ */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.btn-get-started {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.btn-get-started:hover {
+  transform: translateY(-2px);
+}
+
+.btn-bg-layers {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+}
+
+.btn-bg-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  transition: all 0.4s ease;
+}
+
+.layer-1 {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+.layer-2 {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  opacity: 0;
+}
+
+.layer-3 {
+  background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+  opacity: 0;
+}
+
+.btn-get-started:hover .layer-2 {
+  opacity: 1;
+}
+
+.btn-get-started:active .layer-3 {
+  opacity: 1;
+}
+
+.btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.btn-get-started:hover .btn-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-get-started:hover .btn-shine {
+  left: 100%;
+}
+
+.btn-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.btn-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+}
+
+.btn-get-started:hover .btn-particle {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateX(calc(cos(var(--angle)) * 40px)) translateY(calc(sin(var(--angle)) * 40px));
+}
+
+/* ============================================
+   MOBILE MENU TOGGLE
+   ============================================ */
+
+.mobile-menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+.mobile-menu-toggle:hover {
+  background: rgba(30, 41, 59, 1);
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: scale(1.05);
+}
+
+.hamburger-box {
+  width: 24px;
+  height: 18px;
+  position: relative;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: #f8fafc;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-inner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger-inner::before,
+.hamburger-inner::after {
+  content: '';
+  display: block;
+}
+
+.hamburger-inner::before {
+  top: -8px;
+}
+
+.hamburger-inner::after {
+  bottom: -8px;
+}
+
+.mobile-menu-toggle.active .hamburger-inner {
+  background: transparent;
+}
+
+.mobile-menu-toggle.active .hamburger-inner::before {
+  transform: translateY(8px) rotate(45deg);
+  background: #3b82f6;
+}
+
+.mobile-menu-toggle.active .hamburger-inner::after {
+  transform: translateY(-8px) rotate(-45deg);
+  background: #8b5cf6;
+}
+
+.menu-toggle-glow {
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
+  border-radius: 14px;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu-toggle:hover .menu-toggle-glow {
+  opacity: 1;
+}
+
+/* ============================================
+   ENHANCED MOBILE MENU
+   ============================================ */
+
+.mobile-menu-enhanced {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 400px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.mobile-menu-enhanced.active {
+  pointer-events: all;
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu-enhanced.active .mobile-menu-backdrop {
+  opacity: 1;
+}
+
+.mobile-menu-content {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-left: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-menu-enhanced.active .mobile-menu-content {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  padding: 2rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+  position: relative;
+}
+
+.mobile-menu-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mobile-menu-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, transparent);
+}
+
+.mobile-menu-items {
+  flex: 1;
+  padding: 1rem;
+}
+
+.mobile-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  animation: mobileItemSlideIn 0.4s ease-out backwards;
+}
+
+@keyframes mobileItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+
+.mobile-item-text {
+  flex: 1;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.mobile-item-arrow {
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-item:hover .mobile-item-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobile-item-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 16px;
+}
+
+.mobile-menu-item:hover .mobile-item-bg {
+  opacity: 1;
+}
+
+.mobile-menu-item:hover {
+  color: #f8fafc;
+  transform: translateX(8px);
+}
+
+
+
+.mobile-menu-item.active {
+  color: #f8fafc;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.mobile-menu-footer {
+  padding: 2rem;
+  border-top: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.mobile-cta-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+}
+
+.mobile-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+}
+
+.mobile-cta-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 640px) {
+  .navbar-container-enhanced {
+    padding: 0 1rem;
+  }
+
+  .btn-get-started {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .mobile-menu-enhanced {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .logo-text-main,
+  .logo-text-accent {
+    font-size: 1.25rem;
+  }
+
+  .logo-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
